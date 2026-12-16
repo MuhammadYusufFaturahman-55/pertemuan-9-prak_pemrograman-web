@@ -73,7 +73,7 @@ Skema didefinisikan di `prisma/schema.prisma` dan tersedia dalam bentuk dump SQL
 
 ## 6. Tautan Live Deployment & Dokumentasi
 
-- **Live Deployment (Vercel):** `[https://pertemuan-9-prak-pemrograman-web-zd.vercel.app/]`
+- **Live Deployment (Vercel):** `[https://pertemuan-9-prak-pemrograman-web-zd.vercel.app/ ]`
 - **Laporan Pengujian Black-Box Testing:** [TESTING.md](./TESTING.md)
 - **Laporan Lengkap Pengujian & Panduan Pengguna (User Manual):** [docs/LAPORAN_PENGUJIAN_DAN_USER_MANUAL.md](./docs/LAPORAN_PENGUJIAN_DAN_USER_MANUAL.md)
 - **Dump Skema & Data Awal MySQL:** [database.sql](./database.sql)
