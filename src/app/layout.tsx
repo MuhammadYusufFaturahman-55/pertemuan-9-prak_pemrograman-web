@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Anton, Plus_Jakarta_Sans, Caveat } from "next/font/google";
 import "./globals.css";
 
@@ -19,8 +19,15 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Muhammad Yusuf Faturahman — Portfolio",
-  description: "Web Developer & Informatics Engineering Student Portfolio",
+  title: "Muhammad Yusuf Faturahman | Portofolio",
+  description: "Portofolio Pengembang Web dan Mahasiswa Teknik Informatika",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#081226",
 };
 
 export default function RootLayout({
@@ -31,7 +38,7 @@ export default function RootLayout({
   return (
     <html lang="id" className="scroll-smooth">
       <body
-        className={`${jakarta.variable} ${anton.variable} ${caveat.variable} font-sans bg-[#09090b] text-zinc-100 antialiased`}
+        className={`${jakarta.variable} ${anton.variable} ${caveat.variable} font-sans bg-white text-slate-900 antialiased`}
       >
         {children}
       </body>

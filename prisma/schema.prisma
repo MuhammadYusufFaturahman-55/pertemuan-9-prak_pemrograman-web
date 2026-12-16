@@ -1,0 +1,120 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique @db.VarChar(60)
+  passwordHash String   @db.VarChar(255)
+  nama         String   @db.VarChar(120)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("admin_users")
+}
+
+model Profil {
+  id             Int      @id @default(1)
+  brand          String   @db.VarChar(120)
+  namaDepan      String   @db.VarChar(100)
+  namaBelakang   String   @db.VarChar(100)
+  nim            String   @db.VarChar(30)
+  subJudul       String   @db.VarChar(255)
+  tentangSingkat String   @db.Text
+  fokusKeahlian  String   @db.Text
+  kampus         String   @db.VarChar(150)
+  lokasi         String   @db.VarChar(150)
+  foto           String   @db.VarChar(255)
+  email          String   @db.VarChar(150)
+  instagram      String   @db.VarChar(100)
+  instagramUrl   String   @db.VarChar(255)
+  githubUrl      String   @db.VarChar(255)
+  whatsapp       String   @db.VarChar(40)
+  updatedAt      DateTime @updatedAt
+
+  @@map("profil")
+}
+
+model Proyek {
+  id           Int      @id @default(autoincrement())
+  nomor        String   @db.VarChar(10)
+  tahun        String   @db.VarChar(10)
+  urlMockup    String   @db.VarChar(150)
+  kategori     String   @db.VarChar(50)
+  judul        String   @db.VarChar(180)
+  deskripsi    String   @db.Text
+  detail       String   @db.Text
+  fitur        Json
+  tech         Json
+  iconKey      String   @default("Layers") @db.VarChar(40)
+  gradasiKartu String   @default("from-blue-700 via-sky-500 to-blue-200") @db.VarChar(120)
+  statLabel    String   @db.VarChar(120)
+  statNilai    String   @db.VarChar(120)
+  urutan       Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("proyek")
+}
+
+model Keahlian {
+  id         Int      @id @default(autoincrement())
+  nama       String   @db.VarChar(100)
+  persen     Int
+  keterangan String   @db.Text
+  urutan     Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("keahlian")
+}
+
+model Layanan {
+  id        Int      @id @default(autoincrement())
+  judul     String   @db.VarChar(150)
+  isi       String   @db.Text
+  urutan    Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("layanan")
+}
+
+model Pengalaman {
+  id        Int      @id @default(autoincrement())
+  judul     String   @db.VarChar(180)
+  deskripsi String   @db.Text
+  urutan    Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("pengalaman")
+}
+
+model Pendidikan {
+  id        Int      @id @default(autoincrement())
+  judul     String   @db.VarChar(180)
+  deskripsi String   @db.Text
+  urutan    Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("pendidikan")
+}
+
+model PesanKontak {
+  id          Int      @id @default(autoincrement())
+  nama        String   @db.VarChar(120)
+  email       String   @db.VarChar(150)
+  subjek      String   @db.VarChar(180)
+  pesan       String   @db.Text
+  sudahDibaca Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@map("pesan_kontak")
+}
