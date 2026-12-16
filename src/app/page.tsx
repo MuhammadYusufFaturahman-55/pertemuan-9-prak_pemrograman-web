@@ -28,7 +28,7 @@ const FALLBACK_DATA = {
     {
       id: 1,
       nomor: "01",
-      judul: "Website Portofolio & CMS Dinamis",
+      judul: "Website Portofolio Dinamis",
       kategori: "APLIKASI WEB",
       tahun: "2026",
       urlMockup: "pertemuan-9-prak-pemrograman-web.vercel.app",
@@ -37,13 +37,13 @@ const FALLBACK_DATA = {
       statLabel: "Arsitektur",
       statNilai: "Next.js + MySQL",
       deskripsi:
-        "Aplikasi web portofolio interaktif dengan panel admin untuk mengelola proyek, keahlian, dan pesan masuk.",
+        "Aplikasi web portofolio interaktif yang terhubung ke basis data MySQL untuk menampilkan proyek, keahlian, dan menyimpan pesan kontak.",
       detail:
-        "Dibangun menggunakan Next.js App Router, Tailwind CSS, dan Prisma ORM yang terhubung ke MySQL Laragon untuk manajemen konten secara dinamis.",
+        "Dibangun menggunakan Next.js App Router, Tailwind CSS, dan Prisma ORM yang terhubung ke MySQL Laragon untuk penyajian konten secara dinamis.",
       tech: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "MySQL"],
       fitur: [
         "Filter dan pencarian proyek secara real-time",
-        "Panel admin dengan autentikasi aman",
+        "Integrasi basis data MySQL dengan Prisma ORM",
         "Formulir kontak terhubung ke database",
       ],
     },

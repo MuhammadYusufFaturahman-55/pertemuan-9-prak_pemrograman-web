@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
 import { motion } from "motion/react";
 import {
   AlertCircle,
@@ -28,7 +27,6 @@ import {
   Printer,
   Search,
   Send,
-  ShieldCheck,
   Sparkles,
   Trophy,
   Wallet,
@@ -427,16 +425,6 @@ export default function PortfolioClient({ data }: Props) {
                 <span>{nav.label}</span>
               </button>
             ))}
-            <div className="pt-1.5 mt-1.5 border-t border-white/10">
-              <Link
-                href="/admin"
-                onClick={() => setMenuMobileTerbuka(false)}
-                className="flex items-center gap-2 w-full min-h-[44px] px-3.5 rounded-md text-xs font-bold tracking-wider text-sky-300 active:bg-white/15 hover:bg-white/10"
-              >
-                <ShieldCheck aria-hidden="true" className="w-4 h-4" />
-                <span>PANEL ADMIN</span>
-              </Link>
-            </div>
           </nav>
         )}
       </header>
@@ -717,16 +705,10 @@ export default function PortfolioClient({ data }: Props) {
             </div>
 
             {proyek.length === 0 ? (
-              <div className="text-center py-12 px-6 rounded-lg bg-white/5 border border-white/15 space-y-3">
+              <div className="text-center py-12 px-6 rounded-lg bg-white/5 border border-white/15 space-y-2">
                 <p className="text-sm text-sky-100">
-                  Belum ada proyek yang tersimpan di database. Tambahkan proyek pertama Anda melalui panel admin.
+                  Belum ada proyek yang tersimpan di database MySQL.
                 </p>
-                <Link
-                  href="/admin"
-                  className="inline-flex items-center px-4 min-h-[44px] rounded-sm bg-sky-400 text-slate-950 text-xs font-bold"
-                >
-                  Buka Panel Admin
-                </Link>
               </div>
             ) : proyekTersaring.length === 0 ? (
               <div className="text-center py-12 px-6 rounded-lg bg-white/5 border border-white/15 space-y-3">
@@ -874,7 +856,7 @@ export default function PortfolioClient({ data }: Props) {
 
             {keahlian.length === 0 ? (
               <p className="text-center text-sm text-slate-600">
-                Data keahlian belum ditambahkan. Anda dapat mengisinya dari panel admin.
+                Data keahlian belum tersedia di database.
               </p>
             ) : (
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-8 lg:gap-10">
@@ -974,7 +956,7 @@ export default function PortfolioClient({ data }: Props) {
               <div className="lg:col-span-6 space-y-3">
                 {layanan.length === 0 ? (
                   <p className="text-sm text-slate-600">
-                    Daftar layanan belum diisi. Tambahkan layanan melalui panel admin.
+                    Daftar layanan belum tersedia di database.
                   </p>
                 ) : (
                   layanan.map((item, idx) => {
@@ -1266,7 +1248,7 @@ export default function PortfolioClient({ data }: Props) {
                       Kirim Pesan Langsung
                     </h3>
                     <p className="text-xs text-slate-600 mt-0.5">
-                      Pesan yang Anda kirim akan tersimpan di database dan dapat dibaca melalui panel admin.
+                      Pesan yang Anda kirim akan tersimpan langsung ke database MySQL.
                     </p>
                   </div>
 
@@ -1419,14 +1401,6 @@ export default function PortfolioClient({ data }: Props) {
             </strong>{" "}
             (NIM {profil.nim})
           </p>
-
-          <Link
-            href="/admin"
-            className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[44px] rounded-sm bg-white/10 active:bg-white/25 hover:bg-white/20 border border-white/15 text-xs font-semibold text-sky-200 transition-colors"
-          >
-            <ShieldCheck aria-hidden="true" className="w-3.5 h-3.5" />
-            <span>Kelola Konten (Admin)</span>
-          </Link>
         </div>
       </footer>
 
